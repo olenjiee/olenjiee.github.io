@@ -117,7 +117,7 @@ button { font: inherit; }
 .card { width: 220px; text-decoration: none; color: var(--ink); background: var(--panel); border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 6px 6px 0 var(--sh, var(--pink)); transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0)); transition: transform .25s ease, box-shadow .25s ease; text-align: left; cursor: pointer; padding: 0; font: inherit; }
 .card:hover, .card:focus-visible { transform: rotate(0deg) translateY(-14px) scale(1.04); box-shadow: 10px 12px 0 var(--sh, var(--pink)); color: var(--ink); z-index: 2; }
 .card .win-bar { padding: 4px 10px; font-size: 12px; }
-.card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-bottom: 2px solid var(--ink); }
+.card img { width: 100%; height: auto; border-bottom: 2px solid var(--ink); } /* gambar utuh, tidak dipotong */
 .card > span, .card-body > span { display: block; }
 .card .win-bar { display: flex; }
 .card-body { padding: 12px 14px 16px; }
