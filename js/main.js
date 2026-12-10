@@ -139,7 +139,19 @@
   });
 
   var orderModal = $('#order-modal');
-  $$('[data-order]').forEach(function (b) { b.addEventListener('click', function () { openDialog(orderModal); }); });
+  var orderTitle = $('#order-title'), L = CFG.links || {}, SV = CFG.services || {};
+  function setOpt(kind, url) {
+    $$('.opt[data-link="' + kind + '"]', orderModal).forEach(function (a) { if (url) { a.href = url; a.target = '_blank'; } });
+  }
+  $$('[data-order]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var s = SV[b.dataset.order] || null;
+      setOpt('fiverr', (s && s.fiverr) || L.fiverr);
+      setOpt('kofi', (s && s.kofi) || L.kofi);
+      orderTitle.textContent = s ? 'How do you want to order ' + s.name + '?' : 'How do you want to order?';
+      openDialog(orderModal);
+    });
+  });
 
   /* ---------- gallery ---------- */
   var tiles = $$('#grid .tile'), filterBtns = $$('[data-filter]'), moreBtn = $('#more-btn');
