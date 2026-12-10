@@ -1,12 +1,7 @@
 {
-  "example": true,
-  "note": "EXAMPLE DATA. Replace with real orders, or set sheetCsvUrl in js/config.js.",
   "updated": "2026-12-10",
   "rows": [
-    { "kode": "OLJ-0001", "layanan": "Illustration", "tahap": "Done", "update": "2026-12-10" },
-    { "kode": "OLJ-0002", "layanan": "PFP", "tahap": "Finishing", "update": "2026-12-10" },
-    { "kode": "OLJ-0003", "layanan": "Character Sheet", "tahap": "Coloring", "update": "2026-12-09" },
-    { "kode": "OLJ-0004", "layanan": "YCH", "tahap": "Line art", "update": "2026-12-08" },
-    { "kode": "OLJ-0005", "layanan": "Emotes", "tahap": "Waiting", "update": "2026-12-07" }
+    { "kode": "OLJ-0001", "layanan": "Custom Request", "tahap": "Line art", "update": "2026-12-10" },
+    { "kode": "OLJ-0002", "layanan": "Illustration + Background", "tahap": "Line art", "update": "2026-12-10" }
   ]
 }
