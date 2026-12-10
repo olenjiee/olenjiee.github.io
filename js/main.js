@@ -211,8 +211,8 @@
         var chips = at < 0 ? '<span class="chip">Waiting</span>' : STAGES.map(function (n, k) {
           return '<span class="chip' + (k < at || (k === at && at === 4) ? ' done' : k === at ? ' now' : '') + '">' + n + '</span>';
         }).join('');
-        return '<tr><td class="q-no">' + String(i + 1).padStart(2, '0') + '</td><td class="q-code">' + esc(r.kode) + '<span class="q-client">' + esc(clientName(r.klien)) + '</span></td><td class="q-svc">' + esc(r.layanan) + '</td><td><div class="chips">' + chips + '</div></td>' +
-          '<td><div class="bar-wrap"><div class="bar" role="progressbar" aria-label="Progress ' + esc(r.kode) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i data-w="' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div></td></tr>';
+        return '<tr><td class="q-no">' + String(i + 1).padStart(2, '0') + '</td><td class="q-code">' + esc(clientName(r.klien)) + '</td><td class="q-svc">' + esc(r.layanan) + '</td><td><div class="chips">' + chips + '</div></td>' +
+          '<td><div class="bar-wrap"><div class="bar" role="progressbar" aria-label="Progress ' + esc(clientName(r.klien)) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i data-w="' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div></td></tr>';
       }).join('');
       requestAnimationFrame(function () { setTimeout(function () { $$('.bar i', body).forEach(function (b) { b.style.width = b.dataset.w; }); }, reduceMotion ? 0 : 300); });
     }

@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-10",
   "rows": [
-    { "kode": "OLJ-0001", "klien": "midnightakalii", "layanan": "Custom Request", "tahap": "Line art", "update": "2026-12-10" },
-    { "kode": "OLJ-0002", "klien": "scorpio", "layanan": "Illustration + Background", "tahap": "Line art", "update": "2026-12-10" }
+    { "klien": "midnightakalii", "layanan": "Custom Request", "tahap": "Line art", "update": "2026-12-10" },
+    { "klien": "scorpio", "layanan": "Illustration + Background", "tahap": "Line art", "update": "2026-12-10" }
   ]
 }
