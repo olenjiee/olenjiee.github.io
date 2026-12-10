@@ -1,8 +1,0 @@
-// Pengaturan Cloudflare Workers (situs statis). Nama harus sama dengan nama project di Cloudflare.
-{
-  "name": "olenjiee",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./"
-  }
-}
