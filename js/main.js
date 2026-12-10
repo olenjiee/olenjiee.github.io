@@ -38,6 +38,22 @@
     a.addEventListener('click', function (e) { e.preventDefault(); toast('Link coming soon ✦'); });
   });
 
+  /* ---------- live chat (Tawk.to) ---------- */
+  if (/^https:\/\/embed\.tawk\.to\/[\w-]+\/[\w-]+$/.test(CFG.tawkSrc || '')) {
+    window.Tawk_API = window.Tawk_API || {}; window.Tawk_LoadStart = new Date();
+    var ts = document.createElement('script');
+    ts.async = true; ts.src = CFG.tawkSrc; ts.charset = 'UTF-8'; ts.setAttribute('crossorigin', '*');
+    document.head.appendChild(ts);
+    $$('[data-chat]').forEach(function (b) {
+      b.removeAttribute('data-link'); b.removeAttribute('target'); b.setAttribute('href', '#');
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (window.Tawk_API && typeof Tawk_API.maximize === 'function') Tawk_API.maximize();
+        else toast('Chat is loading, try again in a second ✦');
+      });
+    });
+  }
+
   /* ---------- hero slideshow ---------- */
   (function () {
     var slides = $$('#hero-slides .hero-img'), dotsBox = $('#hero-dots');

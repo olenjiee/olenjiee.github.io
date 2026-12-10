@@ -10,6 +10,9 @@ window.OLJ_CONFIG = {
     discord: "https://discord.com/users/844037821018144828",    // profil Discord (bisa diganti link undangan server)
     discordUsername: "olenjiee"   // dipakai selama belum ada link: tombol menyalin username
   },
+  // Live chat Tawk.to: tempel link dari Administration > Channels > Chat Widget (https://embed.tawk.to/.../...).
+  // Selama kosong, tombol "Ask me" buka profil Discord.
+  tawkSrc: "https://embed.tawk.to/6b1aaddf7d19d843c192a57c/1k9g3ed72",
   queue: {
     // Google Sheet > File > Share > Publish to web > pilih sheet > CSV. Tempel link-nya di sini.
     // Kolom: kode, layanan, tahap, update
