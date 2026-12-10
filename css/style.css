@@ -82,7 +82,18 @@ button { font: inherit; }
 
 /* ---------- 1 hero ---------- */
 #top { display: flex; align-items: center; padding-top: 120px; }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-slides { position: absolute; inset: 0; }
+/* desktop: gambar di sisi kanan supaya wajah karakter tidak ketutup teks; tepi kiri memudar ke latar */
+@media (min-width: 701px) {
+  #top { background: var(--bg); }
+  .hero-slides { left: 30%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+}
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+.hero-img.is-on { opacity: 1; }
+.hero-dots { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 4px; z-index: 2; }
+.hero-dots button { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.hero-dots button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.45); border: 1.5px solid #FFFFFF; transition: width .3s, background .3s; }
+.hero-dots button[aria-current="true"]::before { width: 26px; border-radius: 999px; background: var(--pink); }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,8,31,.92) 0%, rgba(18,8,31,.45) 55%, rgba(18,8,31,.05) 100%); }
 .hero-copy { position: relative; max-width: 680px; }
 .status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-label); font-weight: 700; font-size: 14px; color: var(--bg); background: var(--lime); padding: 6px 14px; border-radius: 999px; }

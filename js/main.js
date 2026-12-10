@@ -37,6 +37,28 @@
     a.addEventListener('click', function (e) { e.preventDefault(); toast('Link coming soon ✦'); });
   });
 
+  /* ---------- hero slideshow ---------- */
+  (function () {
+    var slides = $$('#hero-slides .hero-img'), dotsBox = $('#hero-dots');
+    if (slides.length < 2) { dotsBox.hidden = true; return; }
+    var cur = 0, timer = null, DELAY = 5000; // 5 detik per gambar
+    slides.forEach(function (s, i) { if (i > 0) s.loading = 'lazy'; });
+    var dots = slides.map(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', 'Artwork ' + (i + 1) + ': ' + s.alt);
+      b.addEventListener('click', function () { show(i); restart(); });
+      dotsBox.appendChild(b); return b;
+    });
+    function show(i) {
+      slides[cur].classList.remove('is-on');
+      cur = (i + slides.length) % slides.length;
+      slides[cur].classList.add('is-on');
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === cur)); });
+    }
+    function restart() { clearInterval(timer); if (!reduceMotion) timer = setInterval(function () { if (!document.hidden) show(cur + 1); }, DELAY); }
+    show(0); restart();
+  })();
+
   /* ---------- mobile menu ---------- */
   var menuBtn = $('.menu-btn'), nav = $('#nav');
   function setMenu(open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? '×' : '☰'; }

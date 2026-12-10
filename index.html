@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Olenjiee — Anime Art &amp; VTuber Commissions">
 <meta property="og:description" content="Anime illustration, PFPs, YCH, character sheets and stream assets for VTubers and OC lovers. Hand-drawn, no AI.">
-<meta property="og:image" content="img/anime-illustration/banner-rukaronisan.jpg">
+<meta property="og:image" content="https://olenjiee.pages.dev/img/pfp/michi-mochievee-fanart.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,13 @@
 
 <!-- 1 HERO -->
 <section id="top" class="slide" aria-label="Intro">
-  <img class="hero-img" src="img/anime-illustration/banner-rukaronisan.jpg" alt="Anime illustration of a blonde star mage casting magic" fetchpriority="high">
+  <!-- Slideshow latar: tambah/ganti <img class="hero-img">. Gambar pertama tampil duluan. style="object-position:..." untuk atur bagian yang kelihatan. -->
+  <div class="hero-slides" id="hero-slides">
+    <img class="hero-img is-on" src="img/pfp/michi-mochievee-fanart.jpg" alt="Purple haired girl making a peace sign in a playful pop style" fetchpriority="high" style="object-position:60% 30%">
+    <img class="hero-img" src="img/pfp/magik-fanart.jpg" alt="Magik fanart of a blonde girl in a pink fur coat" style="object-position:55% 25%">
+    <img class="hero-img" src="img/anime-illustration/robot-angel.jpg" alt="Winged girl with a robotic arm, winking" style="object-position:50% 30%">
+    <img class="hero-img" src="img/anime-illustration/siren-character.jpg" alt="Mermaid with a long white tail resting by a glowing waterfall" style="object-position:80% 50%">
+  </div>
   <div class="hero-shade"></div>
   <div class="hero-copy">
     <span class="status reveal" id="hero-status"><span class="dot tw"></span><span>Commissions open · <span id="slots-left">[X]</span> slots left</span></span>
@@ -57,6 +63,7 @@
     <p>Bring me your OC. I'll make it shine ♡</p>
     <span class="ok"><a href="#order">OK</a></span>
   </div>
+  <div class="hero-dots" id="hero-dots" role="group" aria-label="Choose background artwork"></div>
   <svg class="sparkle tw" width="54" height="54" style="right:360px;top:140px;fill:#FFFFFF" aria-hidden="true"><use href="#spark"/></svg>
   <svg class="sparkle tw" width="30" height="30" style="right:120px;top:230px;fill:#FF9AD8;animation-delay:.8s" aria-hidden="true"><use href="#spark"/></svg>
 </section>
