@@ -18,6 +18,7 @@
   /* ---------- links (from config) ---------- */
   $$('[data-link]').forEach(function (a) {
     var url = (CFG.links || {})[a.dataset.link];
+    if (a.dataset.link === 'discord' && CFG.links.discordUsername && a.closest('.socials')) a.lastChild.textContent = 'Discord: ' + CFG.links.discordUsername;
     if (url) { a.href = url; return; }
     a.setAttribute('href', '#');
     a.removeAttribute('target');

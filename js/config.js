@@ -7,7 +7,7 @@ window.OLJ_CONFIG = {
     kofi: "https://ko-fi.com/olenjiee",
     x: "https://x.com/olenjiee",
     instagram: "https://www.instagram.com/olenjiees_/",
-    discord: "",    // link undangan server Discord (kalau nanti ada, ini yang dipakai)
+    discord: "https://discord.com/users/844037821018144828",    // profil Discord (bisa diganti link undangan server)
     discordUsername: "olenjiee"   // dipakai selama belum ada link: tombol menyalin username
   },
   queue: {
