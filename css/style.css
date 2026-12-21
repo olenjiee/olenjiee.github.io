@@ -233,6 +233,8 @@ button { font: inherit; }
 .socials a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.4); color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; }
 .socials a:hover { background: rgba(255,79,180,.25); color: var(--text); }
 .foot-small { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: var(--line-soft); font-size: 14px; }
+/* ruang kosong di kanan bawah untuk bubble chat Tawk.to + gambar 'Hi~ ask me!' supaya tidak menimpa tombol footer */
+.site-footer { padding-right: calc(var(--pad-x) + 190px); }
 
 /* ---------- order dialog ---------- */
 .modal { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(18,8,31,.75); }
@@ -296,6 +298,7 @@ button { font: inherit; }
   .pct { width: 38px; font-size: 12px; }
   .sparkle { display: none; }
   .win { box-shadow: 6px 6px 0 var(--purple); }
+  .site-footer { padding-right: var(--pad-x); padding-bottom: 130px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
