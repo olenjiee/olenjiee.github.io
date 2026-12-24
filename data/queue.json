@@ -1,7 +1,9 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-24",
   "rows": [
-    { "klien": "midnightakalii", "layanan": "Custom Request", "tahap": "Line art", "update": "2026-12-10" },
-    { "klien": "scorpio", "layanan": "Illustration + Background", "tahap": "Line art", "update": "2026-12-10" }
+    { "klien": "scorpio", "layanan": "Illustration + Background", "tahap": "Coloring", "update": "2026-12-24" },
+    { "klien": "itjustmoonlight", "layanan": "Anime Illustration", "tahap": "Coloring", "update": "2026-12-24" },
+    { "klien": "Delari D Angel", "layanan": "PNGtuber", "tahap": "Sketch", "update": "2026-12-24" },
+    { "klien": "Delari D Angel", "layanan": "Anime Illustration", "tahap": "Sketch", "update": "2026-12-24" }
   ]
 }
