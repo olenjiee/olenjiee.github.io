@@ -23,8 +23,8 @@ window.OLJ_CONFIG = {
   tawkSrc: "https://embed.tawk.to/6b1aaddf7d19d843c192a57c/1k9g3ed72",
   queue: {
     // Google Sheet > File > Share > Publish to web > pilih sheet > CSV. Tempel link-nya di sini.
-    // Kolom: kode, layanan, tahap, update
-    sheetCsvUrl: "",
+    // Kolom: klien, layanan, tahap, update
+    sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vStBxTTaWd09xmEqNYcOVaGm3mr2pNZ-x8omNildnWazwiYGvZ2V-Pk8hLTrW-16uex9p3kjXiKHQSa/pub?gid=101&single=true&output=csv",
     fallbackJson: "data/queue.json",
     maxSlots: 5       // slot maksimum (sementara 5, belum ditentukan)
   }
