@@ -1,9 +1,10 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "rows": [
     { "klien": "scorpio", "layanan": "Illustration + Background", "tahap": "Coloring", "update": "2026-12-24" },
-    { "klien": "itjustmoonlight", "layanan": "Anime Illustration", "tahap": "Coloring", "update": "2026-12-24" },
+    { "klien": "itjustmoonlight", "layanan": "Anime Illustration", "tahap": "Finishing", "update": "2026-12-26" },
     { "klien": "Delari D Angel", "layanan": "PNGtuber", "tahap": "Sketch", "update": "2026-12-24" },
-    { "klien": "Delari D Angel", "layanan": "Anime Illustration", "tahap": "Coloring", "update": "2026-12-26" }
+    { "klien": "Delari D Angel", "layanan": "Anime Illustration", "tahap": "Coloring", "update": "2026-12-26" },
+    { "klien": "ciloofficial", "layanan": "Full Body Illustration", "tahap": "Waiting", "update": "2026-12-27" }
   ]
 }

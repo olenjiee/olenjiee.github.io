@@ -26,6 +26,6 @@ window.OLJ_CONFIG = {
     // Kolom: klien, layanan, tahap, update
     sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vStBxTTaWd09xmEqNYcOVaGm3mr2pNZ-x8omNildnWazwiYGvZ2V-Pk8hLTrW-16uex9p3kjXiKHQSa/pub?gid=101&single=true&output=csv",
     fallbackJson: "data/queue.json",
-    maxSlots: 5       // slot maksimum (sementara 5, belum ditentukan)
+    maxSlots: 8       // slot maksimum (ditentukan Olenjiee 2026-12-28)
   }
 };
