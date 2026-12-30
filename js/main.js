@@ -55,11 +55,21 @@
       '.tawk-toolbar,.tawk-overlay-header{background:#2A1645!important}' +
       '.tawk-toolbar-agent-name,.tawk-overlay-title{font-family:"Chakra Petch",sans-serif!important;font-weight:700!important}' +
       '.tawk-router-view,.tawk-main-panel,html body .tawk-main-panel .tawk-chat-panel,.tawk-overlay{background:#F6EEFF!important}' +
+      'html body .tawk-main-panel .tawk-home-bg{background:#2A1645!important}' +
       '.tawk-agent-chat-bubble{background:#FFFFFF!important;color:#2A1645!important;border:2px solid #2A1645!important;border-radius:14px!important}' +
       '.tawk-agent-chat-bubble *{color:#2A1645!important}' +
       '.tawk-visitor-chat-bubble{background:#2A1645!important;color:#FFFFFF!important;border-radius:14px!important}' +
       '.tawk-message-bubble span[style*="translate"]{background:#F6EEFF!important}' +
       '.tawk-footer{border-top:2px solid #2A1645!important}';
+    // Nama & foto bawaan Tawk ("Customer Support") diganti jadi Olenjiee di semua halaman chat.
+    var AVATAR = new URL('img/chat-avatar.jpg', document.baseURI).href;
+    var brandChat = function (d) {
+      Array.prototype.forEach.call(d.querySelectorAll('p,span,div'), function (n) {
+        var t = n.firstChild;
+        if (t && t === n.lastChild && t.nodeType === 3 && t.nodeValue.trim() === 'Customer Support' && !n.closest('.tawk-chat-bubble')) t.nodeValue = 'Olenjiee';
+      });
+      Array.prototype.forEach.call(d.querySelectorAll('.tawk-avatar img[src*="default-profile"]'), function (i) { i.src = AVATAR; });
+    };
     var themeChat = function () {
       try {
         var d = $('#olj-tawk iframe').contentDocument;
@@ -68,6 +78,8 @@
         f.href = 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Space+Grotesk:wght@400;500;700&display=swap';
         var st = d.createElement('style'); st.id = 'olj-theme'; st.textContent = CHAT_CSS;
         d.head.appendChild(f); d.head.appendChild(st);
+        brandChat(d);
+        new MutationObserver(function () { brandChat(d); }).observe(d.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['src'] });
       } catch (err) { /* tampilan bawaan Tawk */ }
     };
     window.Tawk_API = window.Tawk_API || {}; window.Tawk_LoadStart = new Date();
