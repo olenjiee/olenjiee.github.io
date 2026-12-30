@@ -63,7 +63,7 @@
       '.tawk-footer{border-top:2px solid #2A1645!important}';
     // Nama & foto bawaan Tawk ("Customer Support") diganti jadi Olenjiee di semua halaman chat.
     var AVATAR = new URL('img/chat-avatar.jpg', document.baseURI).href;
-    var CHAT_TEXT = { 'Customer Support': 'Olenjiee', 'We typically reply in a few minutes': 'I usually reply within a day ♡' };
+    var CHAT_TEXT = { 'Customer Support': 'Olenjiee', 'We typically reply in a few minutes': 'I usually reply in a few minutes ♡' };
     var brandChat = function (d) {
       Array.prototype.forEach.call(d.querySelectorAll('p,span,div'), function (n) {
         var t = n.firstChild;
