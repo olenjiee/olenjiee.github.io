@@ -104,7 +104,7 @@ button { font: inherit; }
 .hero-copy p { margin: 22px 0 30px; font-size: 19px; line-height: 1.6; color: var(--text-dim); max-width: 520px; text-shadow: 0 1px 8px rgba(18,8,31,.6); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero-actions .btn { font-size: 18px; padding: 17px 32px; }
-.msg-win { position: absolute; right: 48px; bottom: 90px; width: 290px; border-radius: 12px; box-shadow: 6px 6px 0 var(--pink); }
+.msg-win { position: absolute; right: 48px; bottom: 108px; width: 290px; border-radius: 12px; box-shadow: 6px 6px 0 var(--pink); }
 .msg-win p { margin: 0; padding: 14px 16px 6px; font-weight: 700; font-size: 16px; line-height: 1.5; }
 .msg-win .ok { display: block; padding: 8px 16px 14px; text-align: right; }
 .msg-win .ok a { display: inline-block; font-family: var(--font-label); font-size: 13px; color: var(--ink); border: 2px solid var(--ink); padding: 8px 20px; border-radius: 6px; text-decoration: none; background: #FFFFFF; }
@@ -233,7 +233,7 @@ button { font: inherit; }
 .socials a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.4); color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; }
 .socials a:hover { background: rgba(255,79,180,.25); color: var(--text); }
 .foot-small { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: var(--line-soft); font-size: 14px; }
-/* ruang kosong di kanan bawah untuk bubble chat Tawk.to + gambar 'Hi~ ask me!' supaya tidak menimpa tombol footer */
+/* ruang kosong di kanan bawah untuk ikon chat 'Hi~ ask me!' supaya tidak menimpa tombol footer */
 .site-footer { padding-right: calc(var(--pad-x) + 190px); }
 
 /* ---------- order dialog ---------- */
@@ -252,6 +252,25 @@ button { font: inherit; }
 .opt-txt { flex: 1; min-width: 0; }
 .opt-txt b { display: block; font-family: var(--font-title); font-size: 20px; }
 .opt-txt span { display: block; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+
+/* ---------- live chat (ikon + bingkai jendela) ---------- */
+.chat-fab { position: fixed; right: 24px; bottom: 32px; z-index: 70; display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 8px 18px; background: var(--bg-2); color: #FFFFFF; border: 3px solid var(--pink); border-radius: 12px; box-shadow: 5px 5px 0 var(--purple); cursor: pointer; transition: transform .15s ease; }
+.chat-fab:hover { transform: translateY(-3px); }
+.chat-fab[hidden], .chat-win[hidden], .chat-dot[hidden], .chat-wait[hidden] { display: none; }
+.chat-fab > svg:not(.chat-tail) { fill: var(--lime); }
+.chat-hi { font-family: var(--font-title); font-weight: 700; font-size: 22px; line-height: 1; }
+.chat-ask { font-family: var(--font-label); font-weight: 700; font-size: 14px; line-height: 1; color: var(--lime); }
+.chat-tail { position: absolute; right: 16px; top: calc(100% - 1px); overflow: visible; filter: drop-shadow(4px 4px 0 var(--purple)); }
+.tail-fill { fill: var(--bg-2); }
+.tail-line { fill: none; stroke: var(--pink); stroke-width: 3; stroke-linejoin: round; }
+.chat-dot { position: absolute; right: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--lime); border: 3px solid var(--bg); }
+.chat-win { position: fixed; right: 24px; bottom: 24px; z-index: 71; width: 380px; height: min(580px, calc(100vh - 48px)); height: min(580px, calc(100dvh - 48px)); display: flex; flex-direction: column; box-shadow: 8px 8px 0 var(--pink); animation: pop .25s cubic-bezier(.2,1.4,.4,1); }
+.chat-win .win-bar { flex: none; padding: 6px 8px 6px 14px; border-bottom: 2px solid var(--ink); font-weight: 700; }
+.chat-body { flex: 1; min-height: 0; position: relative; }
+.chat-wait { position: absolute; inset: 0; margin: 0; padding: 24px; display: grid; place-content: center; text-align: center; font-size: 15px; line-height: 1.7; }
+#olj-tawk { position: absolute; inset: 0; }
+#olj-tawk:empty { display: none; }
+#chat-win #olj-tawk > div { width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important; } /* Tawk memakai 350x520 kalau dimuat saat bingkai tertutup */
 
 /* ---------- toast (link belum ada) ---------- */
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 90; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--lime); color: var(--bg); font-family: var(--font-label); font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--ink); transition: opacity .25s, transform .25s; }
@@ -299,6 +318,8 @@ button { font: inherit; }
   .sparkle { display: none; }
   .win { box-shadow: 6px 6px 0 var(--purple); }
   .site-footer { padding-right: var(--pad-x); padding-bottom: 130px; }
+  .chat-fab { right: 18px; bottom: 28px; }
+  .chat-win { left: 12px; right: 18px; bottom: 18px; width: auto; height: min(600px, calc(100vh - 36px)); height: min(600px, calc(100dvh - 36px)); box-shadow: 6px 6px 0 var(--pink); }
 }
 
 @media (prefers-reduced-motion: reduce) {

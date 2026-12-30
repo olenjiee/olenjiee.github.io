@@ -40,17 +40,50 @@
 
   /* ---------- live chat (Tawk.to) ---------- */
   if (/^https:\/\/embed\.tawk\.to\/[\w-]+\/[\w-]+$/.test(CFG.tawkSrc || '')) {
+    // Tawk dipasang "embedded" di dalam bingkai #chat-win, jadi bubble bulat bawaannya tidak muncul.
+    var fab = $('#chat-fab'), chatWin = $('#chat-win'), chatDot = $('#chat-dot');
+    var openChat = function () {
+      chatWin.hidden = false; fab.hidden = true; chatDot.hidden = true;
+      fab.setAttribute('aria-expanded', 'true'); $('#chat-close').focus();
+    };
+    var closeChat = function () {
+      chatWin.hidden = true; fab.hidden = false;
+      fab.setAttribute('aria-expanded', 'false'); fab.focus();
+    };
+    // Warna & huruf tema untuk isi chat. Kalau Tawk mengubah strukturnya, chat tetap jalan dengan tampilan bawaan.
+    var CHAT_CSS = '*{font-family:"Space Grotesk",system-ui,sans-serif!important}' +
+      '.tawk-toolbar,.tawk-overlay-header{background:#2A1645!important}' +
+      '.tawk-toolbar-agent-name,.tawk-overlay-title{font-family:"Chakra Petch",sans-serif!important;font-weight:700!important}' +
+      '.tawk-router-view,.tawk-main-panel,html body .tawk-main-panel .tawk-chat-panel,.tawk-overlay{background:#F6EEFF!important}' +
+      '.tawk-agent-chat-bubble{background:#FFFFFF!important;color:#2A1645!important;border:2px solid #2A1645!important;border-radius:14px!important}' +
+      '.tawk-agent-chat-bubble *{color:#2A1645!important}' +
+      '.tawk-visitor-chat-bubble{background:#2A1645!important;color:#FFFFFF!important;border-radius:14px!important}' +
+      '.tawk-message-bubble span[style*="translate"]{background:#F6EEFF!important}' +
+      '.tawk-footer{border-top:2px solid #2A1645!important}';
+    var themeChat = function () {
+      try {
+        var d = $('#olj-tawk iframe').contentDocument;
+        if (d.getElementById('olj-theme')) return;
+        var f = d.createElement('link'); f.rel = 'stylesheet';
+        f.href = 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Space+Grotesk:wght@400;500;700&display=swap';
+        var st = d.createElement('style'); st.id = 'olj-theme'; st.textContent = CHAT_CSS;
+        d.head.appendChild(f); d.head.appendChild(st);
+      } catch (err) { /* tampilan bawaan Tawk */ }
+    };
     window.Tawk_API = window.Tawk_API || {}; window.Tawk_LoadStart = new Date();
+    Tawk_API.embedded = 'olj-tawk';
+    Tawk_API.onLoad = function () { $('#chat-wait').hidden = true; themeChat(); };
+    Tawk_API.onChatMessageAgent = function () { if (chatWin.hidden) chatDot.hidden = false; };
     var ts = document.createElement('script');
     ts.async = true; ts.src = CFG.tawkSrc; ts.charset = 'UTF-8'; ts.setAttribute('crossorigin', '*');
     document.head.appendChild(ts);
+    fab.hidden = false;
+    fab.addEventListener('click', openChat);
+    $('#chat-close').addEventListener('click', closeChat);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !openDlg && !chatWin.hidden) closeChat(); });
     $$('[data-chat]').forEach(function (b) {
       b.removeAttribute('data-link'); b.removeAttribute('target'); b.setAttribute('href', '#');
-      b.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (window.Tawk_API && typeof Tawk_API.maximize === 'function') Tawk_API.maximize();
-        else toast('Chat is loading, try again in a second ✦');
-      });
+      b.addEventListener('click', function (e) { e.preventDefault(); openChat(); });
     });
   }
 

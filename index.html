@@ -317,6 +317,22 @@
   </div>
 </div>
 
+<!-- LIVE CHAT: ikon "Hi~ ask me!" + bingkai jendela (isi chat dari Tawk.to, dipasang di main.js) -->
+<button type="button" class="chat-fab" id="chat-fab" aria-label="Hi, ask me! Open live chat" aria-expanded="false" aria-controls="chat-win" hidden>
+  <span class="chat-hi" aria-hidden="true">Hi~</span>
+  <svg width="16" height="16" aria-hidden="true"><use href="#spark"/></svg>
+  <span class="chat-ask" aria-hidden="true">ask me!</span>
+  <svg class="chat-tail" width="30" height="17" viewBox="0 0 30 17" aria-hidden="true"><path class="tail-fill" d="M2 0L25 13L20 0Z"/><path class="tail-line" d="M2 1.2L25 13.5L20.5 1.2"/></svg>
+  <span class="chat-dot" id="chat-dot" hidden></span>
+</button>
+<div class="win chat-win" id="chat-win" role="dialog" aria-label="Live chat" hidden>
+  <div class="win-bar"><span>olenjiee.chat</span><button type="button" class="icon-btn" id="chat-close" aria-label="Close chat">×</button></div>
+  <div class="chat-body">
+    <p class="chat-wait" id="chat-wait"><span>Loading chat ✦<br>Not showing up? <a href="#" data-link="discord" target="_blank" rel="noopener">Message me on Discord</a></span></p>
+    <div id="olj-tawk"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="trail t1" aria-hidden="true"><svg width="22" height="22" style="fill:#FF9AD8"><use href="#spark"/></svg></div>
